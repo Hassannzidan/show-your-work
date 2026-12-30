@@ -1,0 +1,14 @@
+{
+  "description": "Offer a demo video once a pull request opens",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "if": "Bash(gh pr create *)", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/offer.js"], "timeout": 15 },
+          { "type": "command", "if": "PowerShell(gh pr create *)", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/offer.js"], "timeout": 15 }
+        ]
+      }
+    ]
+  }
+}
