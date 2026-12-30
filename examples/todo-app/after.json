@@ -1,0 +1,5 @@
+{ "steps": [
+  { "goto": "/", "say": "The same list, now fixed" },
+  { "click": "text=Delete Send the invoice", "say": "Delete the wrong task again" },
+  { "click": "text=Undo", "say": "Press Undo and it comes back in its place", "zoom": true, "check": "document.querySelectorAll('li').length === 3 && document.querySelectorAll('li')[1].innerText.includes('invoice')" }
+] }

@@ -1,0 +1,5 @@
+{ "steps": [
+  { "goto": "/?v=old", "say": "A task list" },
+  { "click": "text=Delete Send the invoice", "say": "One wrong click on Delete", "zoom": true },
+  { "say": "The task is gone, with no way back", "check": "document.querySelectorAll('li').length === 2 && document.querySelector('#toast').hidden" }
+] }

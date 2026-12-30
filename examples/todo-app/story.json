@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "change": "Deleting a task now shows an Undo button.",
+    "benefit": "One wrong click no longer loses your work."
+  },
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Undo a deleted task",
+      "caption": "One wrong click no longer loses your work"
+    },
+    {
+      "type": "clip",
+      "tag": "before",
+      "src": "before.mp4"
+    },
+    {
+      "type": "clip",
+      "tag": "after",
+      "src": "after.mp4"
+    }
+  ]
+}

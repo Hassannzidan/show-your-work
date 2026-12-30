@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Tasks</title>
+<style>
+  body { margin: 0; font: 18px/1.5 system-ui, sans-serif; background: #f3f5f8; color: #1b2430 }
+  main { width: 640px; margin: 70px auto; background: #fff; border-radius: 14px; padding: 32px 36px; box-shadow: 0 2px 10px #0001 }
+  h1 { margin: 0 0 18px; font-size: 30px }
+  form { display: flex; gap: 10px } input { flex: 1; font: inherit; padding: 10px 14px; border: 1px solid #c9d1db; border-radius: 8px }
+  button { font: inherit; border: 0; border-radius: 8px; padding: 10px 18px; background: #2f5bea; color: #fff; cursor: pointer }
+  li { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #edf0f4 } ul { list-style: none; padding: 0; margin: 18px 0 0 }
+  li button { background: #f1f3f7; color: #1b2430; padding: 6px 12px }
+  #toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: #1b2430; color: #fff; padding: 12px 18px; border-radius: 10px; display: flex; gap: 16px; align-items: center } #toast[hidden] { display: none } #toast button { background: #fff2; }
+</style>
+</head>
+<body>
+<main><h1>Tasks</h1>
+<form><input aria-label="New task" placeholder="New task"><button>Add</button></form><ul></ul></main>
+<div id="toast" hidden><span>Task deleted</span><button>Undo</button></div>
+<script>
+  // ?v=old is the version before the fix: a deleted task is gone for good.
+  const old = new URLSearchParams(location.search).get('v') === 'old'
+  let tasks = ['Book the meeting room', 'Send the invoice', 'Call the supplier'], last
+  const $ = (s) => document.querySelector(s)
+  const draw = () => { $('ul').replaceChildren(...tasks.map((t, i) => { const li = document.createElement('li'); li.append(t); const b = document.createElement('button'); b.textContent = 'Delete'; b.setAttribute('aria-label', 'Delete ' + t); b.onclick = () => { last = [i, t]; tasks.splice(i, 1); $('#toast').hidden = old; draw() }; li.append(b); return li })) }
+  $('form').onsubmit = (e) => { e.preventDefault(); if ($('input').value) tasks.push($('input').value); $('input').value = ''; draw() }
+  $('#toast button').onclick = () => { tasks.splice(last[0], 0, last[1]); $('#toast').hidden = true; draw() }
+  draw()
+</script>
+</body>
+</html>
