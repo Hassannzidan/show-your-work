@@ -1,0 +1,21 @@
+{
+  "name": "show-your-work",
+  "version": "0.1.0",
+  "description": "Turn finished work into a short demo video: real before/after captures for UI, animated diagrams for backend, data and CI, and a what's-new video of a week's work.",
+  "author": {
+    "name": "Hassan Zidan",
+    "url": "https://github.com/Hassannzidan"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/Hassannzidan/show-your-work",
+  "repository": "https://github.com/Hassannzidan/show-your-work",
+  "keywords": [
+    "pull-request",
+    "demo",
+    "video",
+    "diagram",
+    "changelog",
+    "release-notes",
+    "intro"
+  ]
+}

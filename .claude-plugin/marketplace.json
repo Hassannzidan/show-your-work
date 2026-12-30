@@ -1,0 +1,14 @@
+{
+  "name": "show-your-work",
+  "description": "Demo videos for the work you ship.",
+  "owner": {
+    "name": "Hassan Zidan"
+  },
+  "plugins": [
+    {
+      "name": "show-your-work",
+      "source": "./",
+      "description": "Turn finished work into a short demo video: real before/after captures for UI, animated diagrams for backend, data and CI, a what's-new video of a week's work, and an animated brand intro."
+    }
+  ]
+}
