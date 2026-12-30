@@ -1,0 +1,20 @@
+name: Something went wrong
+description: A video that did not come out, or came out wrong
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What did you ask for, and what happened?
+      description: Paste the error text if there is one. Remove anything private first.
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: What does the setup check print?
+      description: 'Ask Claude: "run the show-your-work doctor script and show me its output". It shows folder paths on your computer; shorten them if you like.'
+      render: text
+    validations: { required: true }
+  - type: dropdown
+    attributes:
+      label: System
+      options: [Windows, macOS, Linux]
+    validations: { required: true }
